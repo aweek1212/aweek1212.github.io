@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이한주 — 클라우드 · 보안 포트폴리오</title>
+  <meta name="description" content="인프라를 코드로 만들고 보안을 기본값으로 두는 개발자 이한주의 포트폴리오. NAVER Cloud Platform 인프라 구축과 운영 중인 AI 서비스의 보안 점검 사례를 담았습니다.">
+  <meta property="og:title" content="이한주 — 클라우드 · 보안 포트폴리오">
+  <meta property="og:description" content="인프라는 코드로. 보안은 기본값으로.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <nav class="nav__inner" aria-label="주요 메뉴">
+    <a class="nav__brand" href="./">이한주</a>
+    <ul class="nav__links">
+      <li><a href="#projects">프로젝트</a></li>
+      <li><a href="#about">소개</a></li>
+      <li class="hide-sm"><a href="#history">이력</a></li>
+      <li><a href="#contact">연락처</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow reveal">클라우드 · 보안</p>
+      <h1 class="display reveal" style="--d:.08s">인프라는 코드로.<br><span class="gradient-text">보안은 기본값으로.</span></h1>
+      <p class="lead reveal" style="--d:.16s">서비스가 안전하게 돌아가는 바닥을 만드는 개발자 이한주입니다.</p>
+      <div class="links reveal" style="--d:.24s">
+        <a class="chev" href="#projects">프로젝트 보기</a>
+        <a class="chev" href="https://github.com/aweek1212" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="tiles" aria-label="프로젝트">
+
+    <article class="tile tile--dark reveal">
+      <p class="eyebrow">SafeCall · 보이스피싱 통화 분석</p>
+      <h2 class="headline">서버 한 대 없던 곳에서,<br>35개 리소스까지.</h2>
+      <p class="lead">NAVER Cloud Platform 인프라를 Terraform으로 만들고, 네트워크 분리와 배포 절차, 접근 권한을 설계했습니다.</p>
+      <div class="tile__actions">
+        <a class="btn" href="projects/safecall.html">자세히 보기</a>
+      </div>
+      <p class="tile__meta">클라우드 · 보안 담당 · 2026.10 · Terraform · NCP · Nginx · systemd · Bash</p>
+      <div class="tile__visual tile__visual--crop">
+        <img src="assets/img/safecall-architecture.png" width="2000" height="1550" alt="SafeCall 보안 아키텍처 구성도. VPC 안에 bastion, 로드밸런서, NAT 게이트웨이, web, was, DB 서브넷이 분리되어 있다.">
+      </div>
+    </article>
+
+    <article class="tile reveal">
+      <p class="eyebrow">너의 교수님은 · 교내 공모전 최우수상 수상작</p>
+      <h2 class="headline">운영 중인 AI 서비스,<br>출시 전에 다시 뜯어봤습니다.</h2>
+      <p class="lead">요청 제한의 빈틈, 빠져 있던 개인정보 설정, 취약한 의존성 15건을 찾아 테스트와 함께 고쳤습니다.</p>
+      <div class="tile__actions">
+        <a class="btn" href="projects/yourprof.html">자세히 보기</a>
+        <a class="btn btn--ghost" href="https://yourprof.vercel.app" rel="noopener">서비스 열기</a>
+      </div>
+      <p class="tile__meta">보안 점검 · 패치 · 2026.12 · Next.js · TypeScript · OpenAI API · Vercel</p>
+      <div class="tile__visual tile__visual--crop">
+        <img src="assets/img/yourprof-piko-map.png" width="1440" height="900" alt="너의 교수님은 서비스의 피코 생각지도 화면. 왼쪽에 대화, 오른쪽에 생각 카드 지도가 있다.">
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Numbers -->
+  <section class="section">
+    <div class="container">
+      <div class="center">
+        <p class="eyebrow reveal">숫자로 보면</p>
+        <h2 class="headline reveal" style="--d:.08s">말보다 결과로.</h2>
+      </div>
+      <div class="bento">
+        <div class="card card--8 reveal">
+          <p class="stat">35<small>개</small></p>
+          <h3>Terraform으로 만든 클라우드 리소스</h3>
+          <p>VPC, 서브넷 6개, 서버 3대, Cloud DB, 로드밸런서, NAT까지. 전체를 만들고, 지우고, 다시 만들어 같은 결과가 나오는지 확인했습니다.</p>
+        </div>
+        <div class="card card--4 reveal" style="--d:.08s">
+          <p class="stat">15<small>→</small>0</p>
+          <h3>취약점 권고</h3>
+          <p>critical 2건, high 5건을 포함한 npm audit 권고를 모두 해소했습니다.</p>
+        </div>
+        <div class="card card--4 reveal">
+          <p class="stat">10<small>건</small></p>
+          <h3>인프라 · 보안 PR</h3>
+          <p>두 프로젝트에 올린 변경. 문제, 원인, 확인한 방법을 본문에 남겼습니다.</p>
+        </div>
+        <div class="card card--4 reveal" style="--d:.08s">
+          <p class="stat">4<small>계층</small></p>
+          <h3>접근 제어 그룹</h3>
+          <p>bastion, web, was, db. 각 계층은 바로 앞 계층의 요청만 받습니다.</p>
+        </div>
+        <div class="card card--4 reveal" style="--d:.16s">
+          <p class="stat">800<small>→</small>8</p>
+          <h3>찾아낸 한도 소진 경로</h3>
+          <p>한 사람이 보낸 800건 중 8건만 처리돼도 전체 사용자의 하루 AI 한도가 닫히던 순서 문제를 고쳤습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section section--dark">
+    <div class="container">
+      <p class="eyebrow reveal">소개</p>
+      <h2 class="headline reveal" style="--d:.08s">눈에 띄지 않는 부분을<br>맡는 걸 좋아합니다.</h2>
+      <p class="lead reveal" style="--d:.16s; max-width:780px; margin-top:22px">
+        단국대학교에서 사이버보안을 전공하며, 화면 뒤에서 서비스를 받치는 일을 합니다. 서버를 어디에 두고 누가 들어올 수 있는지, 배포하는 동안 진행 중인 작업은 어떻게 되는지, 사용자가 보낸 정보가 어디에 남는지를 먼저 묻습니다.
+      </p>
+      <div class="bento">
+        <div class="card card--4 reveal">
+          <span class="kicker">01</span>
+          <h3>최소 권한이 기본</h3>
+          <p>서버에는 필요한 포트만, 사람에게는 필요한 명령만 엽니다. 넓은 권한이 필요하면 이유와 기간을 함께 적습니다.</p>
+        </div>
+        <div class="card card--4 reveal" style="--d:.08s">
+          <span class="kicker">02</span>
+          <h3>확인할 수 없으면 멈춘다</h3>
+          <p>진행 중인 작업 수를 읽지 못하면 배포를 중단합니다. 애매한 상태에서 계속 가는 쪽보다 닫는 쪽을 고릅니다.</p>
+        </div>
+        <div class="card card--4 reveal" style="--d:.16s">
+          <span class="kicker">03</span>
+          <h3>해 본 것만 적는다</h3>
+          <p>문서에는 실제 환경에서 재현하고 확인한 동작만 남깁니다. 확인하지 못한 부분은 확인하지 못했다고 적습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section id="history" class="section">
+    <div class="container container--narrow">
+      <p class="eyebrow reveal">이력</p>
+      <h2 class="headline reveal" style="--d:.08s">학력 · 수상 · 활동</h2>
+      <ul class="timeline">
+        <li class="reveal">
+          <span class="when">재학 중</span>
+          <div>
+            <h3>단국대학교 사이버보안학과</h3>
+            <p>3학년 재학. 2027년 4학년 진학 예정입니다.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="when">2026.12</span>
+          <div>
+            <h3>최우수상 — 2026 CTL Membership 역량 공모전</h3>
+            <p>단국대학교 교내 대회 「AI로 바꾸는 단국 라이프」. 팀 출품작 '너의 교수님은'으로 수상했습니다.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="when">2026.12</span>
+          <div>
+            <h3>너의 교수님은 — 보안 점검 · 패치</h3>
+            <p>수상작의 본선 전 보안 점검을 맡아 PR 4건을 올렸습니다.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="when">2026.10</span>
+          <div>
+            <h3>SafeCall — 클라우드 · 보안 담당</h3>
+            <p>NAVER Cloud Platform과 CLOVA 기반 팀 프로젝트. 다섯 역할 중 인프라, 배포, 접근 권한을 맡았습니다.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section section--alt">
+    <div class="container center">
+      <p class="eyebrow reveal">연락처</p>
+      <h2 class="headline reveal" style="--d:.08s">함께 일할 팀을 찾고 있습니다.</h2>
+      <p class="lead reveal" style="--d:.16s">프로젝트에 대해 궁금한 점이 있다면 GitHub로 연락 주세요.</p>
+      <div class="links reveal" style="--d:.24s">
+        <a class="chev" href="https://github.com/aweek1212" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <span>© <span data-year>2026</span> 이한주. 이 사이트는 HTML, CSS, JavaScript만으로 만들었습니다.</span>
+      <span><a href="https://github.com/aweek1212" rel="noopener">GitHub</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

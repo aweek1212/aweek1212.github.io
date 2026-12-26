@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>너의 교수님은 — 보안 점검 | 이한주 포트폴리오</title>
+  <meta name="description" content="운영 중인 AI 상담 준비 서비스 '너의 교수님은'의 요청 제한, 개인정보 설정, 의존성 취약점을 점검하고 테스트와 함께 고친 기록.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <nav class="nav__inner" aria-label="주요 메뉴">
+    <a class="nav__brand" href="../">이한주</a>
+    <ul class="nav__links">
+      <li><a href="../#projects">프로젝트</a></li>
+      <li><a href="#findings">찾은 문제</a></li>
+      <li class="hide-sm"><a href="#lessons">배운 점</a></li>
+      <li><a href="../#contact">연락처</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero hero--project">
+    <div class="container">
+      <p class="eyebrow reveal">너의 교수님은 · 2026.12</p>
+      <h1 class="display reveal" style="--d:.08s">잘 돌아가는 서비스를,<br><span class="gradient-text">의심해 봤습니다.</span></h1>
+      <p class="lead reveal" style="--d:.16s">관심 분야를 알려 주면 상담할 교수님과 질문을 찾아 주는 AI 서비스입니다. 공모전 본선을 앞두고 보안과 개인정보 처리를 점검해 네 가지를 고쳤습니다.</p>
+      <div class="links reveal" style="--d:.2s">
+        <a class="chev" href="https://yourprof.vercel.app" rel="noopener">서비스 열기</a>
+      </div>
+      <dl class="facts reveal" style="--d:.24s">
+        <div><dt>역할</dt><dd>보안 점검 · 패치</dd></div>
+        <div><dt>수상</dt><dd>교내 공모전 최우수상<br>(팀 수상)</dd></div>
+        <div><dt>사용 기술</dt><dd>Next.js 15 · TypeScript<br>OpenAI API · Vercel</dd></div>
+        <div><dt>기여</dt><dd>PR 4건<br>(병합 3 · 선반영 1)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="section section--alt">
+    <div class="container container--narrow">
+      <p class="eyebrow reveal">프로젝트</p>
+      <h2 class="headline reveal" style="--d:.08s">학생의 고민이 오가는 서비스.</h2>
+      <p class="body-lg sub reveal" style="--d:.16s; margin-top:22px">
+        단국대 공개 교수 프로필 1,051명과 연구실적, 강의 이력을 바탕으로 학생의 관심사에 맞는 교수님을 찾아 주고, 면담 질문과 준비표를 만들어 줍니다. 단국대학교 교내 대회인 2026 CTL Membership 역량 공모전 「AI로 바꾸는 단국 라이프」에서 최우수상을 받았고, 지금도 운영 중입니다.
+      </p>
+      <p class="body-lg sub reveal" style="--d:.2s; margin-top:16px">
+        서비스의 기획과 설계, 주요 개발은 팀의 PM이 이끌었습니다. 저는 본선 전에 코드를 읽으며 보안과 개인정보 관점에서 빠진 곳을 찾는 일을 맡았습니다. 학생이 진로 고민을 그대로 적는 서비스이고, AI 호출에는 하루 한도가 있다는 두 가지가 점검의 기준이었습니다.
+      </p>
+    </div>
+    <div class="container">
+      <figure class="figure reveal">
+        <img src="../assets/img/yourprof-advisor.png" width="1440" height="900" alt="너의 교수님은 서비스의 교수님 찾기 화면. 관심사에 맞는 교수님과 추천 이유, 첫 질문 예시를 보여 준다.">
+        <figcaption>교수님 찾기 화면. 서비스 화면은 팀이 만든 것이며, 제 작업은 이 뒤에서 도는 서버 코드에 있습니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Findings -->
+  <section id="findings" class="section section--alt" style="padding-top:0">
+    <div class="container">
+      <div class="center">
+        <p class="eyebrow reveal">찾은 문제</p>
+        <h2 class="headline reveal" style="--d:.08s">네 가지를 고쳤습니다.</h2>
+      </div>
+
+      <div style="margin-top:clamp(36px,5vw,60px)">
+
+        <!-- 1 -->
+        <article class="finding reveal">
+          <div class="finding__head">
+            <span class="badge badge--risk">가용성</span>
+            <span class="badge badge--ok">병합됨</span>
+          </div>
+          <h3 class="title">한 사람이 모두의 AI를 하루 동안 끌 수 있었습니다.</h3>
+          <div class="finding__grid">
+            <dl>
+              <dt>문제</dt>
+              <dd>AI 요청 제한은 개인 한도와 전체 한도를 함께 봅니다. 당시 설정은 개인 분당 8회·하루 60회, 전체 하루 800회였습니다. 그런데 전체 카운터를 먼저 올린 뒤 개인 한도를 검사하고 있었습니다.</dd>
+              <dt>결과</dt>
+              <dd>개인 한도에 걸려 거절된 요청도 전체 합계에 더해졌습니다. 한 사람이 800번 요청하면 실제로 AI에 닿는 건 8건뿐인데, 전체 한도가 소진되어 모든 사용자의 AI 기능이 최대 24시간 막힙니다.</dd>
+              <dt>수정</dt>
+              <dd>검사 순서를 분 → 일 → 전체로 바꿔, 개인 한도를 통과한 요청만 전체 합계에 더해지게 했습니다. 한도 숫자는 그대로입니다.</dd>
+              <dt>검증</dt>
+              <dd>800건을 몰아 보내는 경우, 전체 카운터가 실제로 얼마나 오르는지, 개인 한도가 전과 같은지를 테스트로 추가했습니다.</dd>
+            </dl>
+<pre class="code"><code><span class="c">// lib/rate-limit.ts</span>
+const checks = [
+<span class="del">- { scope: "global", bucket: "global", ... },</span>
+  { scope: "minute", bucket: `m:${key}`, ... },
+  { scope: "day",    bucket: `d:${key}`, ... },
+<span class="add">+ { scope: "global", bucket: "global", ... },</span>
+];
+
+<span class="c">// 변경 전: 800건 요청 → 전체 800 소진, 처리 8건</span>
+<span class="c">// 변경 후: 800건 요청 → 전체   8 증가, 처리 8건</span></code></pre>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="finding reveal">
+          <div class="finding__head">
+            <span class="badge badge--risk">개인정보</span>
+            <span class="badge badge--ok">병합됨</span>
+          </div>
+          <h3 class="title">안내문에 적힌 약속이 코드 네 곳 중 한 곳에만 있었습니다.</h3>
+          <div class="finding__grid">
+            <dl>
+              <dt>문제</dt>
+              <dd>개인정보 안내와 공모전 제출 문서는 AI 요청을 <code>store:false</code>로 보낸다고 밝히고 있었습니다. 실제로는 교수 추천 호출에만 설정되어 있었고, 성장 대화·논문 분석, 논문 읽기 스트리밍, 상담 준비 도우미에는 빠져 있었습니다.</dd>
+              <dt>결과</dt>
+              <dd>그 경로로 들어온 학생의 입력이 AI 제공자 쪽에 응답 기록으로 남을 수 있었습니다.</dd>
+              <dt>수정</dt>
+              <dd>나머지 세 요청에 설정을 추가했습니다.</dd>
+              <dt>검증</dt>
+              <dd>한 번 고치고 끝내지 않도록, 소스 전체에서 OpenAI로 나가는 요청을 찾아 설정이 빠진 곳이 있으면 실패하는 테스트를 만들었습니다. 새 호출이 추가될 때도 같은 실수를 막습니다.</dd>
+            </dl>
+<pre class="code"><code><span class="c">// scripts/tests/openai-store-false.test.mjs</span>
+test(<span class="s">"OpenAI로 나가는 모든 요청은 store:false를 보낸다"</span>, () => {
+  const missing = [];
+  <span class="k">for</span> (const { relative, source } of openAiFiles) {
+    <span class="k">for</span> (const request of openAiRequests(source)) {
+      <span class="k">if</span> (!/\bstore:\s*false\b/.test(request.text))
+        missing.push(`${relative}:${request.line}`);
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
+test(<span class="s">"store:true로 저장을 켜는 코드가 없다"</span>, () => { ... });</code></pre>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="finding reveal">
+          <div class="finding__head">
+            <span class="badge badge--risk">의존성</span>
+            <span class="badge badge--ok">병합됨</span>
+          </div>
+          <h3 class="title">취약점 권고 15건을 0건으로.</h3>
+          <div class="finding__grid">
+            <dl>
+              <dt>문제</dt>
+              <dd><code>npm audit</code>이 critical 2건, high 5건, moderate 8건을 보고하고 있었습니다.</dd>
+              <dt>수정</dt>
+              <dd>Next.js를 15.5.19에서 15.5.29로 올리고, 간접 의존성을 패치 버전으로 갱신했습니다. 동작이 바뀌지 않도록 같은 마이너 버전 안에서만 올렸습니다.</dd>
+            </dl>
+            <dl>
+              <dt>범위</dt>
+              <dd>바뀐 파일은 <code>package.json</code>과 잠금 파일 두 개뿐입니다. 본선을 앞둔 시점이어서 코드 변경 없이 끝나는 범위로 제한했습니다.</dd>
+              <dt>검증</dt>
+              <dd>변경 뒤 권고 0건을 확인했습니다.</dd>
+            </dl>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="finding reveal">
+          <div class="finding__head">
+            <span class="badge badge--risk">개인정보</span>
+            <span class="badge">main에 선반영되어 종료</span>
+          </div>
+          <h3 class="title">접속 주소를 그대로 저장소 키로 쓰고 있었습니다.</h3>
+          <div class="finding__grid">
+            <dl>
+              <dt>문제</dt>
+              <dd>요청 제한 카운터 세 곳 중 두 곳이 접속 IP 원문을 키로 썼습니다. 카운터가 서버 메모리에만 있을 때는 곧 사라지지만, 공유 Redis를 연결하면 방문자의 IP가 외부 저장소에 남게 됩니다.</dd>
+              <dt>수정</dt>
+              <dd>IP 대신 SHA-256 해시를 키로 쓰도록 했습니다. IP는 가짓수가 적어 일반 해시는 전부 대입해 되찾을 수 있으므로, 비밀값을 섞는 HMAC 방식을 선택할 수 있게 했습니다.</dd>
+              <dt>결과</dt>
+              <dd>테스트 11건과 함께 제안했고, 같은 내용이 main에 먼저 반영되어 PR은 닫았습니다. Redis 연결 전에 정리되었다는 점이 중요했습니다.</dd>
+            </dl>
+<pre class="code"><code><span class="c">// 접속 주소 원문은 저장소에 남기지 않는다</span>
+const secret = process.env.RATE_LIMIT_HASH_SECRET?.trim();
+
+const digest = secret
+  ? createHmac(<span class="s">"sha256"</span>, secret).update(value).digest(<span class="s">"hex"</span>)
+  : createHash(<span class="s">"sha256"</span>).update(value).digest(<span class="s">"hex"</span>);
+
+<span class="k">return</span> digest.slice(0, 32);</code></pre>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Lessons -->
+  <section id="lessons" class="section section--dark">
+    <div class="container">
+      <p class="eyebrow reveal">배운 점</p>
+      <h2 class="headline reveal" style="--d:.08s">고치는 것보다,<br>다시 생기지 않게 하는 것.</h2>
+      <div class="bento">
+        <div class="card card--4 reveal">
+          <span class="kicker">01</span>
+          <h3>약속은 테스트로 지킨다</h3>
+          <p>문서에 적은 개인정보 처리 방침은 코드가 바뀌면 조용히 어긋납니다. 방침을 테스트로 옮겨 두면 어긋나는 순간 빌드가 알려 줍니다.</p>
+        </div>
+        <div class="card card--4 reveal" style="--d:.08s">
+          <span class="kicker">02</span>
+          <h3>순서가 곧 보안이다</h3>
+          <p>한도 숫자는 모두 맞았습니다. 틀린 건 검사하는 순서 한 줄이었습니다. 공유 자원은 개인 검사를 통과한 뒤에만 건드려야 합니다.</p>
+        </div>
+        <div class="card card--4 reveal" style="--d:.16s">
+          <span class="kicker">03</span>
+          <h3>작게 나눠야 병합된다</h3>
+          <p>네 가지를 PR 네 개로 나누고, 각 PR에 바뀌는 것과 바뀌지 않는 것을 적었습니다. 본선을 앞두고도 검토하고 받아들이기 쉬운 크기였습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Next -->
+  <section class="section section--tight">
+    <div class="container">
+      <a class="next reveal" href="safecall.html">
+        <p class="eyebrow">다른 프로젝트</p>
+        <h2 class="headline">SafeCall</h2>
+        <span class="chev">Terraform으로 만든 NCP 인프라와 보안 설계</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <span>© <span data-year>2026</span> 이한주. 팀 저장소는 비공개이며, 이 페이지에는 직접 작성한 부분만 실었습니다.</span>
+      <span><a href="../">처음으로</a> · <a href="https://github.com/aweek1212" rel="noopener">GitHub</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
